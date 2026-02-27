@@ -1,0 +1,94 @@
+{
+  "agent_name": "Resume Analysis Agent",
+  "agent_id": "69a19d8712618822e8a2dd10",
+  "description": "Parses uploaded resumes, extracts skills/experience/education, generates a tailored bank of interview questions based on resume content using RAG",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "candidate_profile": {
+      "name": "string",
+      "email": "string",
+      "summary": "string",
+      "total_experience_years": "number",
+      "technical_skills": [
+        "string"
+      ],
+      "soft_skills": [
+        "string"
+      ],
+      "education": [
+        {
+          "degree": "string",
+          "institution": "string",
+          "year": "string"
+        }
+      ],
+      "work_experience": [
+        {
+          "title": "string",
+          "company": "string",
+          "duration": "string",
+          "highlights": [
+            "string"
+          ]
+        }
+      ],
+      "certifications": [
+        "string"
+      ]
+    },
+    "question_bank": [
+      {
+        "question": "string",
+        "category": "string",
+        "difficulty": "string",
+        "related_resume_section": "string"
+      }
+    ],
+    "analysis_summary": "string"
+  },
+  "example_response": {
+    "candidate_profile": {
+      "name": "sample string",
+      "email": "sample string",
+      "summary": "sample string",
+      "total_experience_years": 0,
+      "technical_skills": [
+        "sample string"
+      ],
+      "soft_skills": [
+        "sample string"
+      ],
+      "education": [
+        {
+          "degree": "sample string",
+          "institution": "sample string",
+          "year": "sample string"
+        }
+      ],
+      "work_experience": [
+        {
+          "title": "sample string",
+          "company": "sample string",
+          "duration": "sample string",
+          "highlights": [
+            "sample string"
+          ]
+        }
+      ],
+      "certifications": [
+        "sample string"
+      ]
+    },
+    "question_bank": [
+      {
+        "question": "sample string",
+        "category": "sample string",
+        "difficulty": "sample string",
+        "related_resume_section": "sample string"
+      }
+    ],
+    "analysis_summary": "sample string"
+  }
+}

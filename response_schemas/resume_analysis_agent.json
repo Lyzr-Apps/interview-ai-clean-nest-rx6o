@@ -1,0 +1,80 @@
+{
+  "agent_id": "69a19d8712618822e8a2dd10",
+  "agent_name": "Resume Analysis Agent",
+  "agent_type": "json",
+  "accessor": "result",
+  "has_module_outputs": false,
+  "has_knowledge_base": true,
+  "rag_id": "69a19d72f572c99c0ffb7a02",
+  "rag_name": "interviewairesumekb0d0r",
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "candidate_profile": {
+            "type": "object",
+            "properties": {
+              "name": {"type": "string"},
+              "email": {"type": "string"},
+              "summary": {"type": "string"},
+              "total_experience_years": {"type": "number"},
+              "technical_skills": {"type": "array", "items": {"type": "string"}},
+              "soft_skills": {"type": "array", "items": {"type": "string"}},
+              "education": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "degree": {"type": "string"},
+                    "institution": {"type": "string"},
+                    "year": {"type": "string"}
+                  },
+                  "required": ["degree", "institution", "year"],
+                  "additionalProperties": false
+                }
+              },
+              "work_experience": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "title": {"type": "string"},
+                    "company": {"type": "string"},
+                    "duration": {"type": "string"},
+                    "highlights": {"type": "array", "items": {"type": "string"}}
+                  },
+                  "required": ["title", "company", "duration", "highlights"],
+                  "additionalProperties": false
+                }
+              },
+              "certifications": {"type": "array", "items": {"type": "string"}}
+            },
+            "required": ["name", "email", "summary", "total_experience_years", "technical_skills", "soft_skills", "education", "work_experience", "certifications"],
+            "additionalProperties": false
+          },
+          "question_bank": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "question": {"type": "string"},
+                "category": {"type": "string"},
+                "difficulty": {"type": "string"},
+                "related_resume_section": {"type": "string"}
+              },
+              "required": ["question", "category", "difficulty", "related_resume_section"],
+              "additionalProperties": false
+            }
+          },
+          "analysis_summary": {"type": "string"}
+        },
+        "required": ["candidate_profile", "question_bank", "analysis_summary"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

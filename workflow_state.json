@@ -1,0 +1,59 @@
+{
+  "workflow": {
+    "nodes": [
+      {"id": "input_node", "type": "Input", "label": "Candidate Input", "nodeCategory": "input"},
+      {"id": "resume_agent", "type": "Agent", "label": "Resume Analysis Agent", "nodeCategory": "agent"},
+      {"id": "interview_agent", "type": "Agent", "label": "AI Interview Agent", "nodeCategory": "agent"},
+      {"id": "evaluator_agent", "type": "Agent", "label": "Interview Evaluator Agent", "nodeCategory": "agent"}
+    ],
+    "edges": [
+      {"source": "input_node", "target": "resume_agent"},
+      {"source": "resume_agent", "target": "interview_agent"},
+      {"source": "interview_agent", "target": "evaluator_agent"}
+    ]
+  },
+  "agents": {
+    "resume_analysis_agent": {
+      "agent_id": "69a19d8712618822e8a2dd10",
+      "name": "Resume Analysis Agent",
+      "agent_type": "json",
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "has_knowledge_base": true,
+      "has_voice": false,
+      "file_output": false
+    },
+    "ai_interview_agent": {
+      "agent_id": "69a19d9a649b140a1ca2b638",
+      "name": "AI Interview Agent",
+      "agent_type": "voice",
+      "provider": "openai",
+      "model": "gpt-4o-mini",
+      "has_knowledge_base": true,
+      "has_voice": true,
+      "voice_config": {
+        "initiator": "human",
+        "message": "",
+        "language": "English",
+        "voice": "alloy"
+      },
+      "file_output": false
+    },
+    "interview_evaluator_agent": {
+      "agent_id": "69a19dcf78bb4ecc77c12e2e",
+      "name": "Interview Evaluator Agent",
+      "agent_type": "json",
+      "provider": "anthropic",
+      "model": "claude-3-5-sonnet-latest",
+      "has_knowledge_base": false,
+      "has_voice": false,
+      "file_output": false
+    }
+  },
+  "knowledge_base": {
+    "rag_id": "69a19d72f572c99c0ffb7a02",
+    "rag_name": "interviewairesumekb0d0r",
+    "name": "InterviewAI Resume KB",
+    "description": "Knowledge base for storing and retrieving candidate resumes for AI-powered interview question generation"
+  }
+}

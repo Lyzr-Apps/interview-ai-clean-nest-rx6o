@@ -1,0 +1,72 @@
+{
+  "agent_name": "Interview Evaluator Agent",
+  "agent_id": "69a19dcf78bb4ecc77c12e2e",
+  "description": "Analyzes completed interview transcripts, generates evaluation scores across dimensions (communication, technical, problem-solving), produces summary, identifies red flags and noteworthy moments with timestamps",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "overall_score": "number",
+    "recommendation": "string",
+    "executive_summary": "string",
+    "dimension_scores": [
+      {
+        "dimension": "string",
+        "score": "number",
+        "feedback": "string"
+      }
+    ],
+    "red_flags": [
+      {
+        "moment": "string",
+        "timestamp": "string",
+        "severity": "string"
+      }
+    ],
+    "noteworthy_moments": [
+      {
+        "moment": "string",
+        "timestamp": "string",
+        "impact": "string"
+      }
+    ],
+    "strengths": [
+      "string"
+    ],
+    "improvement_areas": [
+      "string"
+    ]
+  },
+  "example_response": {
+    "overall_score": 0,
+    "recommendation": "sample string",
+    "executive_summary": "sample string",
+    "dimension_scores": [
+      {
+        "dimension": "sample string",
+        "score": 0,
+        "feedback": "sample string"
+      }
+    ],
+    "red_flags": [
+      {
+        "moment": "sample string",
+        "timestamp": "sample string",
+        "severity": "sample string"
+      }
+    ],
+    "noteworthy_moments": [
+      {
+        "moment": "sample string",
+        "timestamp": "sample string",
+        "impact": "sample string"
+      }
+    ],
+    "strengths": [
+      "sample string"
+    ],
+    "improvement_areas": [
+      "sample string"
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "agent_name": "AI Interview Agent",
+  "agent_id": "69a19d9a649b140a1ca2b638",
+  "description": "Conducts real-time dynamic voice interviews with AI avatar, asks resume-based questions, generates follow-ups based on candidate responses, manages interview pacing and flow",
+  "agent_type": "voice",
+  "accessor": "websocket",
+  "auto_generated": true
+}

@@ -1,0 +1,36 @@
+{
+  "agent_id": "69a19d9a649b140a1ca2b638",
+  "agent_name": "AI Interview Agent",
+  "agent_type": "voice",
+  "accessor": "websocket",
+  "has_module_outputs": false,
+  "has_knowledge_base": true,
+  "rag_id": "69a19d72f572c99c0ffb7a02",
+  "rag_name": "interviewairesumekb0d0r",
+  "voice_config": {
+    "initiator": "human",
+    "message": "",
+    "language": "English",
+    "voice": "alloy"
+  },
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "message": {"type": "string"},
+          "current_question": {"type": "string"},
+          "question_category": {"type": "string"},
+          "interview_progress": {"type": "number"},
+          "is_follow_up": {"type": "boolean"},
+          "interview_status": {"type": "string"}
+        },
+        "required": ["message", "current_question", "question_category", "interview_progress", "is_follow_up", "interview_status"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

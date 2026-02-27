@@ -1,0 +1,66 @@
+{
+  "agent_id": "69a19dcf78bb4ecc77c12e2e",
+  "agent_name": "Interview Evaluator Agent",
+  "agent_type": "json",
+  "accessor": "result",
+  "has_module_outputs": false,
+  "has_knowledge_base": false,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "overall_score": {"type": "number"},
+          "recommendation": {"type": "string"},
+          "executive_summary": {"type": "string"},
+          "dimension_scores": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "dimension": {"type": "string"},
+                "score": {"type": "number"},
+                "feedback": {"type": "string"}
+              },
+              "required": ["dimension", "score", "feedback"],
+              "additionalProperties": false
+            }
+          },
+          "red_flags": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "moment": {"type": "string"},
+                "timestamp": {"type": "string"},
+                "severity": {"type": "string"}
+              },
+              "required": ["moment", "timestamp", "severity"],
+              "additionalProperties": false
+            }
+          },
+          "noteworthy_moments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "moment": {"type": "string"},
+                "timestamp": {"type": "string"},
+                "impact": {"type": "string"}
+              },
+              "required": ["moment", "timestamp", "impact"],
+              "additionalProperties": false
+            }
+          },
+          "strengths": {"type": "array", "items": {"type": "string"}},
+          "improvement_areas": {"type": "array", "items": {"type": "string"}}
+        },
+        "required": ["overall_score", "recommendation", "executive_summary", "dimension_scores", "red_flags", "noteworthy_moments", "strengths", "improvement_areas"],
+        "additionalProperties": false
+      }
+    }
+  }
+}
